@@ -23,3 +23,14 @@ test('GET / returns 200 with status ok', async () => {
     assert.equal(body.status, 'ok');
   });
 });
+
+test('GET /health returns 200 with healthy status', async () => {
+  await withServer(async (base) => {
+    const res = await fetch(`${base}/health`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'healthy');
+    assert.ok(typeof body.uptime === 'number');
+    assert.ok(typeof body.timestamp === 'string');
+  });
+});
